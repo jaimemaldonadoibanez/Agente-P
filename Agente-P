@@ -1,0 +1,58 @@
+#include <iostream>
+#include <string>
+// 1) Clase abstracta Mamifero
+class Mamifero {
+public:
+    virtual ~Mamifero() = default;
+    virtual void amamantar() const = 0; // función virtual pura
+};
+// 2) Clase abstracta AnimalOviparo
+class AnimalOviparo {
+public:
+    virtual ~AnimalOviparo() = default;
+    virtual void ponerHuevo() const = 0; // función virtual pura
+};
+// 3) Clase abstracta AnimalAcuatico
+class AnimalAcuatico {
+public:
+    virtual ~AnimalAcuatico() = default;
+    virtual void nadar() const = 0; // función virtual pura
+};
+// 4) Clase concreta Ornitorrinco: herencia múltiple
+class Ornitorrinco : public Mamifero, public AnimalOviparo, public AnimalAcuatico {
+    std::string nombre;
+public:
+    explicit Ornitorrinco(std::string n = "Ornitorrinco") : nombre(std::move(n)) {}
+    // Implementaciones simples (std::cout) de las funciones puras
+    void amamantar() const override {
+        std::cout << nombre << ": amamanta a sus crías.\n";
+    }
+    void ponerHuevo() const override {
+        std::cout << nombre << ": pone huevos.\n";
+    }
+    void nadar() const override {
+        std::cout << nombre << ": nada como animal acuático.\n";
+    }
+};
+// Demostración
+int main() {
+    Ornitorrinco perry("Perry");
+    // Podemos tratarlo como cada uno de sus tipos base
+    Mamifero* m = &perry;
+    AnimalOviparo* o = &perry;
+    AnimalAcuatico* a = &perry;
+
+    // Llamadas polimórficas
+    m->amamantar();
+    o->ponerHuevo();
+    a->nadar();
+
+    // O directamente
+    perry.amamantar();
+    perry.ponerHuevo();
+    perry.nadar();
+    std::cout << "--Perry el Ornitorrinco--" << std::endl;
+    std::cout << "----(Agente Secreto)----" << std::endl;
+    std::cout << "--Jaime Maldonado Ibañez--" << std::endl;
+    return 0;
+}
